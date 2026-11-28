@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eng4d4m.github.io/Adam/sitemap.xml
