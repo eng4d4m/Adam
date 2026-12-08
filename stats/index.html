@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>إحصائيات التحميل - Pixel Nile Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2a2118;--bg:#fbf3e2;--card:#fffaf0;--sun:#ffb72b;--green:#2f8f4e;--dim:#7a6a58}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Cairo",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+  h1{margin:0;font-size:28px;font-weight:900}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .total{margin:22px 0;background:var(--card);border:4px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);
+         padding:18px 22px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .total b{font-size:46px;font-weight:900;direction:ltr}
+  .total span{font-weight:700;color:var(--dim)}
+  button{font-family:inherit;font-weight:900;font-size:15px;background:var(--green);color:#fff;border:3px solid var(--ink);
+         border-radius:12px;padding:6px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .when{font-size:13px;color:var(--dim);font-weight:700}
+  .game{background:var(--card);border:3px solid var(--ink);border-radius:16px;margin-bottom:14px;overflow:hidden}
+  .game summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px}
+  .game summary::-webkit-details-marker{display:none}
+  .rank{width:30px;height:30px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;flex:none}
+  .name{flex:1;font-weight:900;font-size:18px}
+  .bar{height:8px;background:#eadfca;border-radius:6px;margin-top:4px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green)}
+  .num{font-weight:900;font-size:22px;direction:ltr;min-width:70px;text-align:left}
+  .files{border-top:2px dashed #d8cbb3;padding:8px 16px 12px}
+  .file{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0}
+  .file code{direction:ltr;color:var(--dim)}
+  .file b{direction:ltr}
+  .msg{text-align:center;font-weight:700;color:var(--dim);padding:30px 0}
+  .err{color:#b3261e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>إحصائيات التحميل</h1>
+    <div><span class="when" id="when"></span> <button id="refresh">تحديث</button></div>
+  </div>
+  <div class="total"><span>إجمالي التحميلات لكل الألعاب</span><b id="total">—</b></div>
+  <p class="when" style="margin:-8px 0 12px">اضغط على أي لعبة لترى عدد تحميلات كل ملف فيها.</p>
+  <div id="list"><div class="msg">جارٍ التحميل…</div></div>
+</div>
+<script>
+(function () {
+  var API = "https://api.github.com/repos/eng4d4m/Adam/releases?per_page=100";
+  var NAMES = {
+    "last-shadow": "الظل الأخير",
+    "last-shadow-2": "الظل الأخير 2: شبكة الأفعى",
+    "alam-alfayoum": "عالم الفيوم",
+    "brick-realms": "عالم الطوب",
+    "turbo-rally": "سباق التوربو",
+    "farm": "مزرعة الفيوم",
+    "corner-market": "Corner Market"
+  };
+  function gameOf(tag) { return tag.replace(/-(v[\d.]+|windows|android)$/i, ""); }
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  var list = document.getElementById("list");
+  var btn = document.getElementById("refresh");
+
+  function load() {
+    btn.disabled = true;
+    fetch(API, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 403 ? "تم تجاوز حد الطلبات من GitHub. حاول بعد ساعة." : "تعذّر جلب البيانات (" + r.status + ").");
+      return r.json();
+    }).then(function (rels) {
+      var games = {};
+      rels.forEach(function (r) {
+        var g = gameOf(r.tag_name);
+        if (!games[g]) games[g] = { total: 0, files: [] };
+        r.assets.forEach(function (a) {
+          games[g].total += a.download_count;
+          games[g].files.push({ name: a.name, n: a.download_count, tag: r.tag_name });
+        });
+      });
+      var keys = Object.keys(games).sort(function (a, b) { return games[b].total - games[a].total; });
+      var total = 0, max = 1;
+      keys.forEach(function (k) { total += games[k].total; max = Math.max(max, games[k].total); });
+      document.getElementById("total").textContent = fmt(total);
+      list.innerHTML = "";
+      keys.forEach(function (k, i) {
+        var g = games[k];
+        var d = el("details", "game");
+        var s = el("summary");
+        s.appendChild(el("div", "rank", String(i + 1)));
+        var mid = el("div", "name");
+        mid.appendChild(document.createTextNode(NAMES[k] || k));
+        var bar = el("div", "bar"); var fill = el("i"); fill.style.width = (100 * g.total / max) + "%"; bar.appendChild(fill);
+        mid.appendChild(bar);
+        s.appendChild(mid);
+        s.appendChild(el("div", "num", fmt(g.total)));
+        d.appendChild(s);
+        var files = el("div", "files");
+        g.files.sort(function (a, b) { return b.n - a.n; }).forEach(function (f) {
+          var row = el("div", "file");
+          row.appendChild(el("code", null, f.name));
+          row.appendChild(el("b", null, fmt(f.n)));
+          files.appendChild(row);
+        });
+        d.appendChild(files);
+        list.appendChild(d);
+      });
+      if (!keys.length) list.innerHTML = '<div class="msg">لا توجد ملفات منشورة بعد.</div>';
+      document.getElementById("when").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    }).catch(function (e) {
+      list.innerHTML = "";
+      list.appendChild(el("div", "msg err", e.message || "تعذّر الاتصال بـ GitHub."));
+    }).then(function () { btn.disabled = false; });
+  }
+  btn.addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>
