@@ -36,6 +36,17 @@
   .file b{direction:ltr}
   .msg{text-align:center;font-weight:700;color:var(--dim);padding:30px 0}
   .err{color:#b3261e}
+  .adm{margin-top:34px}
+  .adm h2{font-size:22px;margin:0 0 10px}
+  .adm input,.adm select{font:inherit;padding:7px 10px;border:3px solid var(--ink);border-radius:10px;background:#fff}
+  .rv{background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+  .rv.hid{opacity:.5}
+  .rv .h{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:14px}
+  .rv .h small{color:var(--dim)}
+  .rv .b{margin:4px 0 8px;white-space:pre-wrap;word-break:break-word}
+  .rv button{font-size:13px;padding:3px 12px;box-shadow:2px 2px 0 var(--ink)}
+  .rv button.del{background:#b3261e}
+  .chip{font-size:12px;padding:0 9px;border-radius:20px;background:var(--sun);border:2px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -47,6 +58,19 @@
   <div class="total"><span>إجمالي التحميلات لكل الألعاب</span><b id="total">—</b></div>
   <p class="when" style="margin:-8px 0 12px">اضغط على أي لعبة لترى عدد تحميلات كل ملف فيها.</p>
   <div id="list"><div class="msg">جارٍ التحميل…</div></div>
+
+  <div class="adm" id="adm">
+    <h2>إدارة التقييمات والاقتراحات</h2>
+    <div id="admLogin"><input id="admKey" type="password" placeholder="كلمة مرور الإدارة"> <button id="admGo">دخول</button></div>
+    <div id="admBody" style="display:none">
+      <div style="margin-bottom:12px">
+        <select id="admGame"><option value="">كل الألعاب</option></select>
+        <select id="admKind"><option value="">الكل</option><option value="review">تقييمات</option><option value="suggestion">اقتراحات</option></select>
+        <button id="admOut" style="background:#7a6a58">خروج</button>
+      </div>
+      <div id="admList"></div>
+    </div>
+  </div>
 </div>
 <script>
 (function () {
@@ -118,6 +142,65 @@
   }
   btn.addEventListener("click", load);
   load();
+})();
+</script>
+
+<script>
+(function () {
+  var API = "";   // same Worker address as in assets/reviews.js
+  var adm = document.getElementById("adm");
+  if (!API) { adm.style.display = "none"; return; }
+  var NAMES = {"last-shadow":"الظل الأخير","last-shadow-2":"الظل الأخير 2","alam-alfayoum":"عالم الفيوم","brick-realms":"عالم الطوب","turbo-rally":"سباق التوربو","farm":"مزرعة الفيوم","corner-market":"Corner Market"};
+  var gsel = document.getElementById("admGame");
+  Object.keys(NAMES).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = NAMES[k]; gsel.appendChild(o); });
+  var key = "";
+  try { key = localStorage.getItem("pn_admin") || ""; } catch (e) {}
+  var items = [];
+  function call(path, body) {
+    return fetch(API + path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json", "X-Admin-Key": key }, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { if (r.status === 401) throw new Error("auth"); return r.json(); });
+  }
+  function show(on) {
+    document.getElementById("admLogin").style.display = on ? "none" : "";
+    document.getElementById("admBody").style.display = on ? "" : "none";
+  }
+  function draw() {
+    var box = document.getElementById("admList"); box.innerHTML = "";
+    var g = gsel.value, k = document.getElementById("admKind").value;
+    var list = items.filter(function (it) { return (!g || it.game === g) && (!k || it.kind === k); });
+    if (!list.length) { box.innerHTML = '<div class="msg">لا يوجد شيء هنا بعد.</div>'; return; }
+    list.forEach(function (it) {
+      var d = document.createElement("div"); d.className = "rv" + (it.hidden ? " hid" : "");
+      var h = document.createElement("div"); h.className = "h";
+      var who = document.createElement("span"); who.textContent = it.name || "زائر";
+      var chip = document.createElement("span"); chip.className = "chip"; chip.textContent = NAMES[it.game] || it.game;
+      var st = document.createElement("span"); st.textContent = it.kind === "review" ? "★".repeat(it.stars) : "💡 اقتراح";
+      var t = document.createElement("small"); t.textContent = new Date(it.created).toLocaleString("ar-EG");
+      [who, chip, st, t].forEach(function (x) { h.appendChild(x); });
+      var b = document.createElement("div"); b.className = "b"; b.textContent = it.body;
+      var hide = document.createElement("button"); hide.textContent = it.hidden ? "إظهار" : "إخفاء";
+      hide.onclick = function () { call("/admin/hide", { id: it.id, hidden: !it.hidden }).then(load); };
+      var del = document.createElement("button"); del.className = "del"; del.textContent = "حذف";
+      del.onclick = function () { if (confirm("حذف نهائي؟")) call("/admin/delete", { id: it.id }).then(load); };
+      d.appendChild(h); d.appendChild(b); d.appendChild(hide); d.appendChild(document.createTextNode(" ")); d.appendChild(del);
+      box.appendChild(d);
+    });
+  }
+  function load() {
+    call("/admin/list").then(function (d) { items = d.items; show(true); draw(); }).catch(function (e) {
+      show(false);
+      if (key) alert("كلمة المرور غير صحيحة.");
+      key = ""; try { localStorage.removeItem("pn_admin"); } catch (x) {}
+    });
+  }
+  document.getElementById("admGo").onclick = function () {
+    key = document.getElementById("admKey").value;
+    try { localStorage.setItem("pn_admin", key); } catch (e) {}
+    load();
+  };
+  document.getElementById("admOut").onclick = function () { key = ""; try { localStorage.removeItem("pn_admin"); } catch (e) {} show(false); };
+  gsel.onchange = draw; document.getElementById("admKind").onchange = draw;
+  if (key) load();
 })();
 </script>
 </body>

@@ -16,3 +16,11 @@ To publish a new version:
 The tag prefix (the game folder name) is what groups downloads: all releases of a game
 are added together, so the count keeps growing across versions.
 Counts under 10 are hidden on the site.
+
+# Ratings & suggestions
+
+`assets/reviews.js` adds the "التقييمات والاقتراحات" section to every game page and the average rating
+to the home cards. It talks to a Cloudflare Worker (`pixelnile-reviews`, code kept outside this repo)
+backed by a D1 database. Set the Worker address in `API` at the top of `assets/reviews.js` and in the
+admin script of `stats/index.html`. With `API` empty, nothing is shown.
+A new game needs its folder name added to `GAMES` in both `assets/reviews.js` and the Worker.
