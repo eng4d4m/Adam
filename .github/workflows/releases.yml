@@ -1,0 +1,34 @@
+# Publishes each game file listed in releases.json as a GitHub Release asset,
+# so the site can show how many times it was downloaded.
+name: Publish game releases
+on:
+  push:
+    branches: [main]
+    paths: ["releases.json", ".github/workflows/releases.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create missing releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, os
+          items = json.load(open("releases.json"))
+          for it in items:
+              tag, path, title = it["tag"], it["file"], it["title"]
+              exists = subprocess.run(["gh", "release", "view", tag], capture_output=True).returncode == 0
+              if exists:
+                  print("exists:", tag)
+                  continue
+              if not os.path.exists(path):
+                  print("missing file, skipped:", path)
+                  continue
+              subprocess.run(["gh", "release", "create", tag, path, "--title", title, "--notes", it.get("notes", title), "--latest=false"], check=True)
+              print("created:", tag)
+          PY
