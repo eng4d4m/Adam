@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل فوق السطوح - لعبة باركور مجانية للكمبيوتر</title>
+<meta name="description" content="حمّل فوق السطوح مجانًا: لعبة باركور بمنظور الشخص الأول. اجرِ على الجدران، انزلق، تأرجح، واهرب من الطائرات فوق أسطح مدينة كاملة. قصة و15 سباقًا ضد الوقت ومطاردات وجري حر.">
+<meta name="keywords" content="فوق السطوح, لعبة باركور, باركور, جري حر, ألعاب كمبيوتر مجانية, Rooftops, parkour game, free running">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eng4d4m.github.io/Adam/rooftops/">
+<link rel="icon" href="images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="فوق السطوح - لعبة باركور مجانية">
+<meta property="og:description" content="المدينة كلها طريقك. اجرِ، اقفز، وتأرجح فوق الأسطح. مجانًا للكمبيوتر.">
+<meta property="og:image" content="https://eng4d4m.github.io/Adam/rooftops/images/wallrun.jpg">
+<meta property="og:url" content="https://eng4d4m.github.io/Adam/rooftops/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"فوق السطوح","alternateName":"Rooftops",
+ "description":"لعبة باركور بمنظور الشخص الأول للكمبيوتر بالعربية والإنجليزية.","genre":["Action","Parkour","Platformer"],
+ "gamePlatform":"PC","operatingSystem":"Windows 7, 8, 10, 11","applicationCategory":"Game","inLanguage":["ar","en"],
+ "image":"https://eng4d4m.github.io/Adam/rooftops/images/wallrun.jpg","url":"https://eng4d4m.github.io/Adam/rooftops/","softwareVersion":"1.0",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/eng4d4m/Adam/releases/download/rooftops-v1.0/Rooftops_v1.0.zip","playMode":"SinglePlayer"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0c1018;--bg2:#141a26;--card:#18202e;--line:#2a3446;--gold:#f2b838;--gold2:#d9962a;--txt:#e8ecf2;--dim:#9aa6b8;--red:#e0483a}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Cairo",Tahoma,Arial,sans-serif;color:var(--txt);background:var(--bg);line-height:1.75}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(12,16,24,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:900;font-size:22px;text-decoration:none;display:flex;gap:10px;align-items:center}
+  .logo img{width:38px;height:38px;border-radius:10px}
+  nav a{text-decoration:none;font-weight:700;margin-inline-start:20px;color:var(--dim)}
+  nav a:hover{color:var(--gold)}
+
+  .hero{position:relative;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .bg{position:absolute;inset:0;background:url(images/wallrun.jpg) center/cover;filter:saturate(1.05)}
+  .hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(12,16,24,.7) 45%,rgba(12,16,24,.25) 100%)}
+  .hero .wrap{position:relative;padding-bottom:56px;padding-top:120px}
+  .kicker{display:inline-block;color:var(--gold);font-weight:900;letter-spacing:.5px;border:1px solid var(--gold);border-radius:30px;padding:0 14px;font-size:14px}
+  .hero h1{font-size:72px;line-height:1.1;margin:12px 0 6px;font-weight:900;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  .hero h1 small{display:block;font-size:22px;color:var(--dim);font-weight:700;direction:ltr;text-align:right;letter-spacing:3px}
+  .hero p.lead{font-size:20px;max-width:640px;margin:10px 0 26px;color:#d5dbe5}
+
+  .dl{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1a1206;text-decoration:none;
+      font-size:22px;font-weight:900;padding:14px 30px;border-radius:14px;box-shadow:0 10px 30px rgba(242,184,56,.25);transition:transform .12s, box-shadow .12s}
+  .dl:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(242,184,56,.35)}
+  .dl svg{width:26px;height:26px}
+  .meta{margin-top:16px;font-size:14px;font-weight:700;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:30px;padding:2px 14px;color:#cfd6e2}
+  .help-btn{cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;color:var(--gold);border-color:rgba(242,184,56,.5)}
+  .also{margin-top:14px;font-weight:700;color:var(--dim)}
+  .also a{color:var(--gold)}
+
+  section{padding:70px 0}
+  h2{font-size:36px;font-weight:900;margin:0 0 8px}
+  .sub{color:var(--dim);margin:0 0 30px;font-size:17px}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .feat .ic{font-size:32px;line-height:1}
+  .feat h3{margin:10px 0 4px;font-size:19px}
+  .feat p{margin:0;font-size:15px;color:var(--dim)}
+
+  .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .act{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .act img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .act .t{padding:14px 18px}
+  .act b{color:var(--gold);font-size:13px}
+  .act h3{margin:2px 0 6px;font-size:20px}
+  .act p{margin:0;color:var(--dim);font-size:15px}
+  details{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+  summary{cursor:pointer;font-weight:900;color:var(--gold)}
+  details ol{columns:2;column-gap:40px;margin:12px 0 0;color:#cfd6e2}
+  @media (max-width:700px){details ol{columns:1}}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .gallery figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:zoom-in;transition:transform .15s}
+  .gallery figure:hover{transform:translateY(-3px)}
+  .gallery img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .gallery figcaption{padding:8px 14px;font-weight:700;font-size:15px;color:#cfd6e2}
+
+  .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+  .key{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+  kbd{font-family:inherit;font-weight:900;min-width:48px;text-align:center;background:#232c3c;color:#fff;border:1px solid #3a465c;
+      border-bottom-width:4px;border-radius:8px;padding:0 8px;direction:ltr}
+
+  .req{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:34px;text-align:right}
+  .req div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--dim)}
+  .req b{display:block;font-size:17px;color:var(--txt)}
+
+  .promo-card{display:grid;grid-template-columns:1fr 1.1fr;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+              text-decoration:none;transition:transform .15s}
+  .promo-card:hover{transform:translateY(-3px)}
+  .promo-card img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+  .promo-card .txt{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .promo-card .tag{align-self:flex-start;color:var(--gold);border:1px solid var(--gold);border-radius:30px;padding:0 12px;font-weight:900;font-size:13px}
+  .promo-card h3{margin:0;font-size:30px;font-weight:900}
+  .promo-card p{margin:0;color:var(--dim)}
+  .promo-card .go{align-self:flex-start;margin-top:6px;color:var(--gold);font-weight:900}
+  @media (max-width:820px){.promo-card{grid-template-columns:1fr}.hero h1{font-size:48px}nav{display:none}}
+
+  footer{border-top:1px solid var(--line);color:var(--dim);text-align:center;padding:24px 0;font-weight:700;font-size:14px}
+
+  .modal{position:fixed;inset:0;background:rgba(4,6,10,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal.open{display:flex}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;padding:26px;position:relative}
+  .box h3{margin-top:0;font-size:22px;color:var(--gold)}
+  .box ol{padding-inline-start:20px;color:#cfd6e2}
+  .close{position:absolute;top:12px;left:12px;background:#2a3446;color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:900;cursor:pointer;width:36px;height:36px}
+  .lightbox img{max-width:95vw;max-height:88vh;border-radius:12px}
+  code{direction:ltr;display:inline-block;background:#232c3c;border-radius:6px;padding:0 6px;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="images/icon.png" alt="">فوق السطوح</a>
+    <nav>
+      <a href="#features">المميزات</a>
+      <a href="#modes">الأطوار</a>
+      <a href="#gallery">صور</a>
+      <a href="#download">تحميل</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="kicker">جديدة · باركور بمنظور الشخص الأول</span>
+    <h1>فوق السطوح<small>ROOFTOPS</small></h1>
+    <p class="lead">أنتِ نور، ساعية تنقل الرسائل فوق أسطح المدينة. اجري على الجدران، وانزلقي تحت الأنابيب، وتأرجحي فوق الشوارع، واهربي من طائرات شركة «أُفق». المدينة كلها طريقك.</p>
+    <a class="dl" href="https://github.com/eng4d4m/Adam/releases/download/rooftops-v1.0/Rooftops_v1.0.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>
+      حمّل اللعبة مجانًا
+    </a>
+    <div class="meta">
+      <span class="pill">مجانية</span>
+      <span class="pill">ويندوز</span>
+      <span class="pill">عربي و English</span>
+      <span class="pill">حوالي 22 ميجابايت</span>
+      <button class="pill help-btn" onclick="openModal('help')">؟ طريقة التشغيل</button>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>ماذا ستجد في اللعبة؟</h2>
+    <p class="sub">حركة سريعة وسلسة، وكل حركة لها مكانها في المدينة.</p>
+    <div class="features">
+      <div class="feat"><div class="ic">🏃</div><h3>جري وقفز وتسلّق</h3><p>كلما جريت دون توقف زادت سرعتك. التسلّق على الحواف والجدران تلقائي.</p></div>
+      <div class="feat"><div class="ic">🧱</div><h3>الجري على الجدار</h3><p>اللوحات الإعلانية بجانب الأزقة الواسعة طريقك للعبور.</p></div>
+      <div class="feat"><div class="ic">↕️</div><h3>القفز بين الجدارين</h3><p>ارتد بين جدار ولوحة حتى تصل إلى سطح أعلى بكثير.</p></div>
+      <div class="feat"><div class="ic">🪢</div><h3>حبال وعوارض</h3><p>انزلق على الحبال فوق الشوارع، وتأرجح من عارضة إلى أخرى.</p></div>
+      <div class="feat"><div class="ic">🤸</div><h3>انزلاق ودحرجة</h3><p>انزلق تحت الأنابيب، وتدحرج عند الهبوط لتحافظ على سرعتك.</p></div>
+      <div class="feat"><div class="ic">🔴</div><h3>رؤية العدّاء</h3><p>الطريق يظهر بالأحمر فوق الأسطح فلا تتوه. ويمكنك إطفاؤها للتحدي.</p></div>
+      <div class="feat"><div class="ic">👻</div><h3>شبح أفضل محاولة</h3><p>في السباقات تجري بجانب شبح أزرق يعيد أفضل وقت لك.</p></div>
+      <div class="feat"><div class="ic">🚁</div><h3>طائرات مسيّرة</h3><p>عينها تومض قبل أن تطلق. غيّر اتجاهك واقفز لتتفادى الصعقة.</p></div>
+      <div class="feat"><div class="ic">⚙️</div><h3>مريحة لكل الأجهزة</h3><p>3 جودات للرسوم، وإعدادات للدوار: إيقاف الاهتزاز وتغيير مجال الرؤية.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="modes" class="alt">
+  <div class="wrap">
+    <h2>أربعة أطوار</h2>
+    <p class="sub">كل المراحل مجرّبة بالكامل قبل النشر.</p>
+    <div class="acts">
+      <div class="act"><img src="images/jump.jpg" alt="" loading="lazy"><div class="t"><b>القصة</b><h3>10 توصيلات</h3><p>كل توصيلة تعلّمك حركة جديدة، حتى تصل الرسالة الأخيرة إلى أعلى برج في المدينة.</p></div></div>
+      <div class="act"><img src="images/swing.jpg" alt="" loading="lazy"><div class="t"><b>سباقات ضد الوقت</b><h3>15 سباقًا</h3><p>ثلاث نجوم لكل سباق، وR يعيد المحاولة فورًا.</p></div></div>
+      <div class="act"><img src="images/drones.jpg" alt="" loading="lazy"><div class="t"><b>المطاردات</b><h3>5 مطاردات</h3><p>الطائرات خلفك وثلاث صعقات تنهي المطاردة. اركض إلى نقطة الأمان.</p></div></div>
+      <div class="act"><img src="images/zip.jpg" alt="" loading="lazy"><div class="t"><b>الجري الحر</b><h3>المدينة لك</h3><p>بلا مهام ولا وقت، وكل الحركات مفتوحة. F يعيدك إلى أعلى سطح.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>صور من اللعبة</h2>
+    <p class="sub">اضغط على أي صورة لتكبيرها.</p>
+    <div class="gallery">
+      <figure onclick="zoom(this)"><img src="images/wallrun.jpg" alt="" loading="lazy"><figcaption>الجري على الجدار</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/zip.jpg" alt="" loading="lazy"><figcaption>حبل فوق الشارع</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/swing.jpg" alt="" loading="lazy"><figcaption>العوارض المعلقة</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/slide.jpg" alt="" loading="lazy"><figcaption>انزلاق تحت الأنابيب</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/jump.jpg" alt="" loading="lazy"><figcaption>قفزة بين الأسطح</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/menu.jpg" alt="" loading="lazy"><figcaption>المدينة من الأعلى</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="controls" class="alt">
+  <div class="wrap">
+    <h2>التحكم</h2>
+    <p class="sub">يظهر أيضًا داخل اللعبة من زر «التحكم».</p>
+    <div class="keys">
+      <div class="key"><kbd>W A S D</kbd>الجري والحركة</div>
+      <div class="key"><kbd>Space</kbd>القفز وترك الحبال والعوارض</div>
+      <div class="key"><kbd>W</kbd>عند الجدار: تسلّق تلقائي</div>
+      <div class="key"><kbd>C</kbd>انزلاق، ودحرجة قبل الهبوط</div>
+      <div class="key"><kbd>Q</kbd>التفاف سريع للخلف</div>
+      <div class="key"><kbd>R</kbd>آخر نقطة / إعادة السباق</div>
+      <div class="key"><kbd>F</kbd>أعلى سطح في الجري الحر</div>
+      <div class="key"><kbd>Esc</kbd>الإيقاف والإعدادات</div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap" style="text-align:center">
+    <h2>جاهز للقفزة؟</h2>
+    <p class="sub">لا تحتاج تثبيتًا: فك الضغط وشغّل.</p>
+    <div class="req">
+      <div><b>النظام</b>ويندوز 7 أو أحدث (64 بت)</div>
+      <div><b>الذاكرة</b>4 جيجابايت أو أكثر</div>
+      <div><b>كارت الشاشة</b>أي كارت يدعم OpenGL 2.1 (للأجهزة القديمة: الجودة المنخفضة)</div>
+      <div><b>المساحة</b>حوالي 50 ميجابايت بعد فك الضغط</div>
+    </div>
+    <a class="dl" href="https://github.com/eng4d4m/Adam/releases/download/rooftops-v1.0/Rooftops_v1.0.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>
+      حمّل فوق السطوح مجانًا
+    </a>
+    <div class="meta" style="justify-content:center">
+      <button class="pill help-btn" onclick="openModal('help')">؟ طريقة التشغيل</button>
+      <button class="pill help-btn" onclick="openModal('tips')">💡 نصائح للبداية</button>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <a class="promo-card" href="../chaos-city/">
+      <img src="../chaos-city/images/collapse.jpg" alt="مدينة الفوضى" loading="lazy">
+      <div class="txt">
+        <span class="tag">لعبة أخرى مجانية</span>
+        <h3>مدينة الفوضى</h3>
+        <p>مدينة كاملة تُهدم طوبة طوبة ثم يعيد العمّال بناءها. اسرق السيارات، اشتغل، أو خُض 9 مهمات.</p>
+        <span class="go">افتح صفحة اللعبة ←</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>فوق السطوح © 2026 — Pixel Nile Games</footer>
+
+<div class="modal" id="help" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>طريقة التشغيل</h3>
+    <ol>
+      <li>حمّل الملف المضغوط.</li>
+      <li>اضغط عليه بزر الفأرة الأيمن واختر «استخراج الكل».</li>
+      <li>افتح المجلد الناتج وشغّل <code>Rooftops.exe</code></li>
+      <li>إذا ظهرت نافذة زرقاء من ويندوز، اضغط «معلومات إضافية» ثم «تشغيل على أي حال».</li>
+      <li>إذا كانت اللعبة بطيئة: اختر الجودة المنخفضة من الإعدادات، أو شغّل <code>SafeMode.bat</code> الموجود بجانبها.</li>
+    </ol>
+  </div>
+</div>
+<div class="modal" id="tips" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>نصائح للبداية</h3>
+    <ol>
+      <li>اقفز قبل الحافة مباشرة، لا بعدها.</li>
+      <li>إذا قصرت القفزة واصطدمت بالجدار، استمر في الضغط على W: ستتسلّق وتمسك الحافة.</li>
+      <li>اضغط C قبل أن تلمس الأرض من مكان عالٍ لتتدحرج ولا تفقد سرعتك.</li>
+      <li>السهم الأحمر على حافة الشاشة يشير إلى النقطة التالية دائمًا.</li>
+      <li>إن شعرت بالدوار: أطفئ اهتزاز الكاميرا واتساع الرؤية من الإعدادات.</li>
+    </ol>
+  </div>
+</div>
+<div class="modal lightbox" id="lightbox" onclick="closeModal()"><img id="lbimg" alt=""></div>
+<script>
+  function openModal(id){ document.getElementById(id).classList.add('open'); }
+  function closeModal(){ document.querySelectorAll('.modal.open').forEach(function(m){ m.classList.remove('open'); }); }
+  function zoom(fig){ document.getElementById('lbimg').src = fig.querySelector('img').src; openModal('lightbox'); }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+</script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reviews.js" defer></script>
+</body>
+</html>

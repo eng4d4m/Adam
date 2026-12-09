@@ -77,6 +77,7 @@
   var API = "https://api.github.com/repos/eng4d4m/Adam/releases?per_page=100";
   var NAMES = {
     "last-shadow": "الظل الأخير",
+    "rooftops": "فوق السطوح",
     "chaos-city": "مدينة الفوضى",
     "last-shadow-2": "الظل الأخير 2: شبكة الأفعى",
     "alam-alfayoum": "عالم الفيوم",
@@ -151,7 +152,7 @@
   var API = "";   // same Worker address as in assets/reviews.js
   var adm = document.getElementById("adm");
   if (!API) { adm.style.display = "none"; return; }
-  var NAMES = {"chaos-city":"مدينة الفوضى","last-shadow":"الظل الأخير","last-shadow-2":"الظل الأخير 2","alam-alfayoum":"عالم الفيوم","brick-realms":"عالم الطوب","turbo-rally":"سباق التوربو","farm":"مزرعة الفيوم","corner-market":"Corner Market"};
+  var NAMES = {"rooftops":"فوق السطوح","chaos-city":"مدينة الفوضى","last-shadow":"الظل الأخير","last-shadow-2":"الظل الأخير 2","alam-alfayoum":"عالم الفيوم","brick-realms":"عالم الطوب","turbo-rally":"سباق التوربو","farm":"مزرعة الفيوم","corner-market":"Corner Market"};
   var gsel = document.getElementById("admGame");
   Object.keys(NAMES).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = NAMES[k]; gsel.appendChild(o); });
   var key = "";
