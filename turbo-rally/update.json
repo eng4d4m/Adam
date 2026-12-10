@@ -1,1 +1,1 @@
-{"full": "1.2.1"}
+{"full": "1.2.1", "update": {"base": "1.2.1", "version": "1.2.2", "size": 21596, "sha256": "03e414892b21fd8af413dd27d6a9d03ab92fa48e73867d69315f1de501212f4c", "url": "https://github.com/eng4d4m/Adam/releases/download/turbo-rally-update-1.2.2/update_1.2.2.pck", "notes": {"ar": ["عدّاد اللفات يظهر الآن بالترتيب الصحيح في الواجهة العربية.", "أول تحديث يصل من داخل اللعبة دون تحميلها من جديد."], "en": ["The lap counter now reads correctly in Arabic.", "The first update delivered inside the game, no full download needed."]}}}
