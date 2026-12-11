@@ -6,7 +6,7 @@
   var TURNSTILE_SITEKEY = "";   // optional: Cloudflare Turnstile site key (anti-spam)
   if (!API) return;
 
-  var GAMES = ["my-town", "rooftops", "chaos-city", "last-shadow", "last-shadow-2", "alam-alfayoum", "brick-realms", "turbo-rally", "farm", "corner-market"];
+  var GAMES = ["naughty-cat", "my-town", "rooftops", "chaos-city", "last-shadow", "last-shadow-2", "alam-alfayoum", "brick-realms", "turbo-rally", "farm", "corner-market"];
   var path = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").split("/");
   var game = path[path.length - 1];
 
