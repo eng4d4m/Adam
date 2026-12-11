@@ -17,5 +17,5 @@
   {"game": "corner-market", "tag": "corner-market-windows", "file": "corner-market/CornerMarket_Windows.zip", "title": "Corner Market (Windows)"},
   {"game": "corner-market", "tag": "corner-market-android", "file": "corner-market/CornerMarket_Android.apk", "title": "Corner Market (Android)"},
   {"game": "my-town", "tag": "my-town-v1.0.1", "file": "my-town/MyTown_v1.0.1.zip", "title": "My Town v1.0.1"},
-  {"game": "naughty-cat", "tag": "naughty-cat-v1.0", "file": "naughty-cat/NaughtyCat_v1.0.zip", "title": "Naughty Cat v1.0"}
+  {"game": "naughty-cat", "tag": "naughty-cat-v1.0.1", "file": "naughty-cat/NaughtyCat_v1.0.1.zip", "title": "Naughty Cat v1.0.1"}
 ]
