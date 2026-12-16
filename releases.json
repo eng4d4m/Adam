@@ -1,4 +1,6 @@
 [
+  {"game": "frontline", "tag": "frontline-update-1.6", "file": "frontline/update_1.6.pck", "title": "Frontline update 1.6"},
+  {"game": "frontline", "tag": "frontline-v1.6", "file": "frontline/Frontline_v1.6.zip", "title": "Frontline v1.6"},
   {"game": "frontline", "tag": "frontline-update-1.5", "file": "frontline/update_1.5.pck", "title": "Frontline update 1.5"},
   {"game": "frontline", "tag": "frontline-v1.5", "file": "frontline/Frontline_v1.5.zip", "title": "Frontline v1.5"},
   {"game": "frontline", "tag": "frontline-update-1.4", "file": "frontline/update_1.4.pck", "title": "Frontline update 1.4"},
