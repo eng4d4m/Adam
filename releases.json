@@ -1,4 +1,6 @@
 [
+  {"game": "kickflip", "tag": "kickflip-update-1.1", "file": "kickflip/update_1.1.pck", "title": "Kickflip update 1.1"},
+  {"game": "kickflip", "tag": "kickflip-v1.1", "file": "kickflip/Kickflip_v1.1.zip", "title": "Kickflip v1.1"},
   {"game": "frontline", "tag": "frontline-update-1.7", "file": "frontline/update_1.7.pck", "title": "Frontline update 1.7"},
   {"game": "frontline", "tag": "frontline-v1.7", "file": "frontline/Frontline_v1.7.zip", "title": "Frontline v1.7"},
   {"game": "frontline", "tag": "frontline-update-1.6", "file": "frontline/update_1.6.pck", "title": "Frontline update 1.6"},
