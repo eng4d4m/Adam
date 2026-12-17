@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل Arcade Tycoon - لعبة إدارة صالة ألعاب مجانية للكمبيوتر</title>
+<meta name="description" content="حمّل Arcade Tycoon مجانًا: لعبة إدارة صالة ألعاب أركيد للكمبيوتر بالعربية والإنجليزية. ابنِ صالتك، وضع الأجهزة، وحدّد الأسعار، ووظّف العمال، ووسّع المكان حتى تصبح أفضل صالة في المدينة.">
+<meta name="keywords" content="Arcade Tycoon, لعبة إدارة, لعبة تايكون, صالة ألعاب, لعبة أركيد, ألعاب كمبيوتر مجانية, tycoon game, management game, free PC game">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eng4d4m.github.io/Adam/arcade-tycoon/">
+<link rel="icon" href="images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arcade Tycoon - لعبة إدارة صالة ألعاب مجانية">
+<meta property="og:description" content="ابنِ صالة الأركيد الخاصة بك وأدِرها واملأها بالزوار. مجانًا للكمبيوتر.">
+<meta property="og:image" content="https://eng4d4m.github.io/Adam/arcade-tycoon/images/hero.jpg">
+<meta property="og:url" content="https://eng4d4m.github.io/Adam/arcade-tycoon/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Arcade Tycoon","alternateName":"أركيد تايكون",
+ "description":"لعبة إدارة صالة ألعاب أركيد للكمبيوتر بالعربية والإنجليزية: أجهزة، وموظفون، وأسعار، وزوار بآراء، وتوسيع للصالة.","genre":["Simulation","Management","Tycoon"],
+ "gamePlatform":"PC","operatingSystem":"Windows 7, 8, 10, 11","applicationCategory":"Game","inLanguage":["ar","en"],
+ "image":"https://eng4d4m.github.io/Adam/arcade-tycoon/images/hero.jpg","url":"https://eng4d4m.github.io/Adam/arcade-tycoon/","softwareVersion":"1.0.2",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/eng4d4m/Adam/releases/download/arcade-tycoon-v1.0.2/ArcadeTycoon_v1.0.2.zip","playMode":"SinglePlayer"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#120d22;--bg2:#1a1330;--card:#21193a;--line:#352a55;--gold:#ff5fa2;--gold2:#e8408a;--txt:#efeaff;--dim:#b2a9d4;--red:#ff4d5e}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Cairo",Tahoma,Arial,sans-serif;color:var(--txt);background:var(--bg);line-height:1.75}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(18,13,34,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:900;font-size:22px;text-decoration:none;display:flex;gap:10px;align-items:center}
+  .logo img{width:38px;height:38px;border-radius:10px}
+  nav a{text-decoration:none;font-weight:700;margin-inline-start:20px;color:var(--dim)}
+  nav a:hover{color:var(--gold)}
+
+  .hero{position:relative;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .bg{position:absolute;inset:0;background:url(images/hero.jpg) center/cover;filter:saturate(1.05)}
+  .hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(18,13,34,.7) 45%,rgba(18,13,34,.2) 100%)}
+  .hero .wrap{position:relative;padding-bottom:56px;padding-top:120px}
+  .kicker{display:inline-block;color:var(--gold);font-weight:900;letter-spacing:.5px;border:1px solid var(--gold);border-radius:30px;padding:0 14px;font-size:14px}
+  .hero h1{font-size:72px;line-height:1.1;margin:12px 0 6px;font-weight:900;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  .hero h1 small{display:block;font-size:22px;color:var(--dim);font-weight:700;direction:ltr;text-align:right;letter-spacing:3px}
+  .hero p.lead{font-size:20px;max-width:640px;margin:10px 0 26px;color:#d5dbe5}
+
+  .dl{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#fff;text-decoration:none;
+      font-size:22px;font-weight:900;padding:14px 30px;border-radius:14px;box-shadow:0 10px 30px rgba(255,95,162,.3);transition:transform .12s, box-shadow .12s}
+  .dl:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,95,162,.4)}
+  .dl svg{width:26px;height:26px}
+  .meta{margin-top:16px;font-size:14px;font-weight:700;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:30px;padding:2px 14px;color:#cfd6e2}
+  .help-btn{cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;color:var(--gold);border-color:rgba(255,95,162,.5)}
+  .also{margin-top:14px;font-weight:700;color:var(--dim)}
+  .also a{color:var(--gold)}
+
+  section{padding:70px 0}
+  h2{font-size:36px;font-weight:900;margin:0 0 8px}
+  .sub{color:var(--dim);margin:0 0 30px;font-size:17px}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .feat .ic{font-size:32px;line-height:1}
+  .feat h3{margin:10px 0 4px;font-size:19px}
+  .feat p{margin:0;font-size:15px;color:var(--dim)}
+
+  .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .act{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .act img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .act .t{padding:14px 18px}
+  .act b{color:var(--gold);font-size:13px}
+  .act h3{margin:2px 0 6px;font-size:20px}
+  .act p{margin:0;color:var(--dim);font-size:15px}
+  details{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+  summary{cursor:pointer;font-weight:900;color:var(--gold)}
+  details ol{columns:2;column-gap:40px;margin:12px 0 0;color:#cfd6e2}
+  @media (max-width:700px){details ol{columns:1}}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .gallery figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:zoom-in;transition:transform .15s}
+  .gallery figure:hover{transform:translateY(-3px)}
+  .gallery img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .gallery figcaption{padding:8px 14px;font-weight:700;font-size:15px;color:#cfd6e2}
+
+  .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+  .key{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+  kbd{font-family:inherit;font-weight:900;min-width:48px;text-align:center;background:#2e2450;color:#fff;border:1px solid #4a3c78;
+      border-bottom-width:4px;border-radius:8px;padding:0 8px;direction:ltr}
+
+  .req{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:34px;text-align:right}
+  .req div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--dim)}
+  .req b{display:block;font-size:17px;color:var(--txt)}
+
+  .promo-card{display:grid;grid-template-columns:1fr 1.1fr;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+              text-decoration:none;transition:transform .15s}
+  .promo-card:hover{transform:translateY(-3px)}
+  .promo-card img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+  .promo-card .txt{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .promo-card .tag{align-self:flex-start;color:var(--gold);border:1px solid var(--gold);border-radius:30px;padding:0 12px;font-weight:900;font-size:13px}
+  .promo-card h3{margin:0;font-size:30px;font-weight:900}
+  .promo-card p{margin:0;color:var(--dim)}
+  .promo-card .go{align-self:flex-start;margin-top:6px;color:var(--gold);font-weight:900}
+  @media (max-width:820px){.promo-card{grid-template-columns:1fr}.hero h1{font-size:48px}nav{display:none}}
+
+  footer{border-top:1px solid var(--line);color:var(--dim);text-align:center;padding:24px 0;font-weight:700;font-size:14px}
+
+  .modal{position:fixed;inset:0;background:rgba(4,6,10,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal.open{display:flex}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;padding:26px;position:relative}
+  .box h3{margin-top:0;font-size:22px;color:var(--gold)}
+  .box ol{padding-inline-start:20px;color:#cfd6e2}
+  .close{position:absolute;top:12px;left:12px;background:#352a55;color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:900;cursor:pointer;width:36px;height:36px}
+  .lightbox img{max-width:95vw;max-height:88vh;border-radius:12px}
+  code{direction:ltr;display:inline-block;background:#2e2450;border-radius:6px;padding:0 6px;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="images/icon.png" alt="">Arcade Tycoon</a>
+    <nav>
+      <a href="#how">طريقة اللعب</a>
+      <a href="#features">المميزات</a>
+      <a href="#gallery">صور</a>
+      <a href="#download">تحميل</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="kicker">جديدة · إدارة وبناء</span>
+    <h1>Arcade Tycoon<small>أركيد تايكون</small></h1>
+    <p class="lead">ابدأ بصالة فارغة و6000 دولار. ضع أجهزة الأركيد، وحدّد سعر كل لعبة، ووظّف الكاشير والفني وعامل النظافة، واستمع لآراء زوارك حتى تصبح صالتك أشهر مكان في المدينة.</p>
+    <a class="dl" href="https://github.com/eng4d4m/Adam/releases/download/arcade-tycoon-v1.0.2/ArcadeTycoon_v1.0.2.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>
+      حمّل اللعبة مجانًا
+    </a>
+    <div class="meta">
+      <span class="pill">مجانية</span>
+      <span class="pill">ويندوز</span>
+      <span class="pill">عربي و English</span>
+      <span class="pill">حوالي 16 ميجابايت</span>
+      <button class="pill help-btn" onclick="openModal('help')">؟ طريقة التشغيل</button>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>كيف تلعب؟</h2>
+    <p class="sub">كل يوم في الصالة من العاشرة صباحًا حتى العاشرة مساءً، وفي نهايته تقرير كامل بأرباحك.</p>
+    <div class="acts">
+      <div class="act"><img src="images/build.jpg" alt="" loading="lazy"><div class="t"><b>ابنِ</b><h3>رتّب صالتك كما تحب</h3><p>اختر من 8 أجهزة ومرافق وديكور، وضعها على الأرض ودوّرها. اللعبة تمنعك تلقائيًا من سد الممرات أو المدخل.</p></div></div>
+      <div class="act"><img src="images/select.jpg" alt="" loading="lazy"><div class="t"><b>أدِر</b><h3>الأسعار والترقيات والصيانة</h3><p>حدّد سعر كل لعبة، ورقِّ الأجهزة لتصبح أمتع وأقل أعطالًا، وأصلح المعطل قبل أن يغضب الزوار.</p></div></div>
+      <div class="act"><img src="images/report.jpg" alt="" loading="lazy"><div class="t"><b>اكبر</b><h3>تقرير كل يوم</h3><p>الدخل والمصروفات وعدد الزوار وسعادتهم وأكثر ما قالوه، مع نصيحة لتحسين يومك التالي.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <h2>ماذا ستجد في اللعبة؟</h2>
+    <p class="sub">لعبة إدارة كاملة وخفيفة تعمل حتى على الأجهزة القديمة.</p>
+    <div class="features">
+      <div class="feat"><div class="ic">🕹️</div><h3>8 أجهزة أركيد</h3><p>أركيد، وآلة المخلب، وبينبول، وهوكي الهواء، وكرة السلة، وعجلة الجوائز، وآلة الرقص، وغيرها، تُفتح كلما زادت نجومك.</p></div>
+      <div class="feat"><div class="ic">🧑‍🤝‍🧑</div><h3>زوار لهم آراء</h3><p>لكل زائر سعادة وطاقة وجوع ومال وتذاكر، ويقول رأيه فوق رأسه: «غالٍ جدًا» أو «الطابور طويل» أو «رائع!».</p></div>
+      <div class="feat"><div class="ic">👷</div><h3>موظفون يعملون وحدهم</h3><p>الكاشير يسرّع الطابور، والفني يصلح الأعطال، وعامل النظافة يجمع القمامة.</p></div>
+      <div class="feat"><div class="ic">🏗️</div><h3>وسّع صالتك</h3><p>ست توسعات تضاعف مساحة الصالة، وأربعة أنماط أرضيات، وحملات إعلانية تجلب زوارًا أكثر.</p></div>
+      <div class="feat"><div class="ic">🎯</div><h3>13 هدفًا بمكافآت</h3><p>أهداف ترشدك خطوة بخطوة من أول كاونتر حتى صالة أسطورية بخمس نجوم.</p></div>
+      <div class="feat"><div class="ic">🌆</div><h3>مدينة حية حولك</h3><p>شوارع وسيارات ومحلات وأشجار، والإضاءة تتغير مع الوقت حتى يأتي الليل.</p></div>
+      <div class="feat"><div class="ic">🖥️</div><h3>تعمل على الأجهزة الضعيفة</h3><p>ثلاث درجات للجودة، ووضع آمن يبدأ تلقائيًا ويزداد أمانًا إذا أُغلقت اللعبة على كروت الشاشة القديمة.</p></div>
+      <div class="feat"><div class="ic">⬇️</div><h3>تحديثات داخل اللعبة</h3><p>اللعبة تنزّل التحديث الجديد بنفسها وتخبرك بما فيه، ولا يضيع تقدمك.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>صور من اللعبة</h2>
+    <p class="sub">اضغط على أي صورة لتكبيرها.</p>
+    <div class="gallery">
+      <figure onclick="zoom(this)"><img src="images/play.jpg" alt="" loading="lazy"><figcaption>صالة مزدحمة بالزوار</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/hero.jpg" alt="" loading="lazy"><figcaption>صالة بحجم 20 × 16</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/select.jpg" alt="" loading="lazy"><figcaption>إدارة الجهاز وسعره</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/build.jpg" alt="" loading="lazy"><figcaption>وضع البناء</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/evening.jpg" alt="" loading="lazy"><figcaption>زحمة المساء</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/arabic.jpg" alt="" loading="lazy"><figcaption>اللعبة بالعربية</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/report.jpg" alt="" loading="lazy"><figcaption>تقرير نهاية اليوم</figcaption></figure>
+      <figure onclick="zoom(this)"><img src="images/menu.jpg" alt="" loading="lazy"><figcaption>القائمة الرئيسية</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap" style="text-align:center">
+    <h2>جاهز لافتتاح صالتك؟</h2>
+    <p class="sub">لا تحتاج تثبيتًا: فك الضغط وشغّل.</p>
+    <div class="req">
+      <div><b>النظام</b>ويندوز 7 أو أحدث (64 بت)</div>
+      <div><b>الذاكرة</b>2 جيجابايت أو أكثر</div>
+      <div><b>كارت الشاشة</b>أي كارت يدعم OpenGL 2.1</div>
+      <div><b>المساحة</b>حوالي 45 ميجابايت بعد فك الضغط</div>
+    </div>
+    <a class="dl" href="https://github.com/eng4d4m/Adam/releases/download/arcade-tycoon-v1.0.2/ArcadeTycoon_v1.0.2.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>
+      حمّل Arcade Tycoon مجانًا
+    </a>
+    <div class="meta" style="justify-content:center">
+      <button class="pill help-btn" onclick="openModal('help')">؟ طريقة التشغيل</button>
+      <button class="pill help-btn" onclick="openModal('keys')">⌨️ التحكم</button>
+      <button class="pill help-btn" onclick="openModal('tips')">💡 نصائح للبداية</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <a class="promo-card" href="../kickflip/">
+      <img src="../kickflip/images/hero.jpg" alt="KICKFLIP" loading="lazy">
+      <div class="txt">
+        <span class="tag">لعبة أخرى مجانية</span>
+        <h3>KICKFLIP</h3>
+        <p>لعبة تزلّج أركيد: اقلب اللوح، وانزلق على القضبان، وطِر في الأحواض، وحقّق أهداف ثلاث حدائق.</p>
+        <span class="go">افتح صفحة اللعبة ←</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>Arcade Tycoon © 2026 — Pixel Nile Games<br><small>المجسّمات: Kenney (CC0) · صُنعت بمحرك Godot</small></footer>
+
+<div class="modal" id="help" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>طريقة التشغيل</h3>
+    <ol>
+      <li>حمّل الملف المضغوط.</li>
+      <li>اضغط عليه بزر الفأرة الأيمن واختر «استخراج الكل».</li>
+      <li>افتح المجلد الناتج وشغّل <code>ArcadeTycoon.exe</code> (اترك الملف <code>ArcadeTycoon.pck</code> بجانبه).</li>
+      <li>إذا ظهرت نافذة زرقاء من ويندوز، اضغط «معلومات إضافية» ثم «تشغيل على أي حال».</li>
+      <li>إذا أغلق برنامج الحماية (مثل Avast) اللعبة، أضف مجلدها إلى «الاستثناءات» في إعداداته.</li>
+      <li>إذا أُغلقت اللعبة عند التشغيل على جهاز قديم، افتحها مرة أخرى: فهي تختار إعدادات أكثر أمانًا في كل مرة.</li>
+    </ol>
+  </div>
+</div>
+<div class="modal" id="keys" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>التحكم</h3>
+    <div class="keys">
+      <div class="key"><kbd>W A S D</kbd>تحريك الكاميرا</div>
+      <div class="key"><kbd>Q E</kbd>تدوير الكاميرا</div>
+      <div class="key"><kbd>العجلة</kbd>تقريب وتبعيد</div>
+      <div class="key"><kbd>زر الفأرة الأوسط</kbd>سحب الكاميرا</div>
+      <div class="key"><kbd>R</kbd>تدوير الجهاز</div>
+      <div class="key"><kbd>M</kbd>نقل الجهاز المحدد</div>
+      <div class="key"><kbd>Delete</kbd>بيع الجهاز المحدد</div>
+      <div class="key"><kbd>Ctrl + Z</kbd>التراجع عن آخر وضع</div>
+      <div class="key"><kbd>Space</kbd>إيقاف وتشغيل الوقت</div>
+      <div class="key"><kbd>1 2 3</kbd>سرعة اللعب</div>
+      <div class="key"><kbd>T</kbd>إظهار الأرباح فوق الأجهزة</div>
+      <div class="key"><kbd>Esc</kbd>القائمة</div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="tips" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3>نصائح للبداية</h3>
+    <ol>
+      <li>ابدأ بكاونتر العملات قرب المدخل، فلا يلعب أحد دونه.</li>
+      <li>عيّن فني صيانة مبكرًا، فالأجهزة تتعطل كلما زاد اللعب.</li>
+      <li>لا ترفع السعر كثيرًا فوق «العادل»، فالزوار يغضبون ويغادرون.</li>
+      <li>ضع كاونتر جوائز، فالزوار يحبون استبدال تذاكرهم قبل المغادرة.</li>
+      <li>اقرأ «أكثر ما قاله الزوار» في تقرير اليوم، فهو يخبرك بما ينقص صالتك.</li>
+    </ol>
+  </div>
+</div>
+<div class="modal lightbox" id="lightbox" onclick="closeModal()"><img id="lbimg" alt=""></div>
+<script>
+  function openModal(id){ document.getElementById(id).classList.add('open'); }
+  function closeModal(){ document.querySelectorAll('.modal.open').forEach(function(m){ m.classList.remove('open'); }); }
+  function zoom(fig){ document.getElementById('lbimg').src = fig.querySelector('img').src; openModal('lightbox'); }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+</script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reviews.js" defer></script>
+</body>
+</html>
