@@ -33,5 +33,6 @@
   {"game": "corner-market", "tag": "corner-market-android", "file": "corner-market/CornerMarket_Android.apk", "title": "Corner Market (Android)"},
   {"game": "my-town", "tag": "my-town-v1.0.1", "file": "my-town/MyTown_v1.0.1.zip", "title": "My Town v1.0.1"},
   {"game": "naughty-cat", "tag": "naughty-cat-update-1.1", "file": "naughty-cat/update_1.1.pck", "title": "Naughty Cat update 1.1"},
-  {"game": "naughty-cat", "tag": "naughty-cat-v1.1", "file": "naughty-cat/NaughtyCat_v1.1.zip", "title": "Naughty Cat v1.1"}
+  {"game": "naughty-cat", "tag": "naughty-cat-v1.1", "file": "naughty-cat/NaughtyCat_v1.1.zip", "title": "Naughty Cat v1.1"},
+  {"game": "turbo-rally", "tag": "turbo-rally-update-1.5", "file": "turbo-rally/update_1.5.pck", "title": "Turbo Rally update 1.5"}
 ]
