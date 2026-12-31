@@ -18,10 +18,10 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"VideoGame","name":"سباق التوربو","alternateName":"Turbo Rally",
  "description":"لعبة سباق سيارات ثلاثية الأبعاد للكمبيوتر بالعربية والإنجليزية.","genre":["Racing"],
- "gamePlatform":"PC","operatingSystem":"Windows 7, 8, 10, 11","applicationCategory":"Game","inLanguage":["ar","en"],
- "image":"https://eng4d4m.github.io/Adam/turbo-rally/images/race.jpg","url":"https://eng4d4m.github.io/Adam/turbo-rally/","softwareVersion":"1.5",
+ "gamePlatform":["PC","Mobile"],"operatingSystem":"Windows 7, 8, 10, 11, Android 5+","applicationCategory":"Game","inLanguage":["ar","en"],
+ "image":"https://eng4d4m.github.io/Adam/turbo-rally/images/race.jpg","url":"https://eng4d4m.github.io/Adam/turbo-rally/","softwareVersion":"1.6",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
- "downloadUrl":"https://github.com/eng4d4m/Adam/releases/download/turbo-rally-v1.5/TurboRally_v1.5.zip","playMode":"SinglePlayer"}
+ "downloadUrl":"https://github.com/eng4d4m/Adam/releases/download/turbo-rally-v1.6/TurboRally_v1.6.zip","playMode":"SinglePlayer"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
@@ -53,6 +53,9 @@
       font-size:22px;font-weight:900;padding:14px 30px;border-radius:14px;box-shadow:0 10px 30px rgba(242,184,56,.25);transition:transform .12s, box-shadow .12s}
   .dl:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(242,184,56,.35)}
   .dl svg{width:26px;height:26px}
+  .dl.and{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);margin-inline-start:10px}
+  .apk-note{font-size:12px;opacity:.75;margin-top:8px}
+  @media (max-width:600px){.dl.and{margin-inline-start:0;margin-top:10px}}
   .meta{margin-top:16px;font-size:14px;font-weight:700;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .pill{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:30px;padding:2px 14px;color:#cfd6e2}
   .help-btn{cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;color:var(--gold);border-color:rgba(242,184,56,.5)}
@@ -137,16 +140,22 @@
 <div class="hero">
   <div class="bg"></div>
   <div class="wrap">
-    <span class="kicker">تحديث 1.5 · العالم المفتوح</span>
+    <span class="kicker">تحديث 1.6 · الجزيرة الكبيرة</span>
     <h1>سباق التوربو<small>TURBO RALLY</small></h1>
     <p class="lead">13 حلبة مختلفة تمامًا: صحراء بقفزات، وقمم ثلجية، ومدينة ليلية، ومخيم في الغابة، وموقع إنشاءات، وممر جبلي مرتفع، وجائزة كبرى طويلة. اختر من 50 مركبة بينها شاحنات رالي ودراجة نارية، واضغط النيترو، وانجرف في المنعطفات. والجديد: عالم مفتوح كبير فيه سباقات ومهام وقفزات، وسباق جماعي أونلاين مع لاعبين من حول العالم أو مع أصدقائك في غرفة خاصة.</p>
-    <a class="dl" href="https://github.com/eng4d4m/Adam/releases/download/turbo-rally-v1.5/TurboRally_v1.5.zip">
+    <a class="dl" href="https://github.com/eng4d4m/Adam/releases/download/turbo-rally-v1.6/TurboRally_v1.6.zip">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>
       حمّل اللعبة مجانًا
     </a>
+    <a class="dl and" href="https://github.com/eng4d4m/Adam/releases/download/turbo-rally-android-v1.6/TurboRally_v1.6.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+      حمّل للأندرويد (APK)
+    </a>
+    <div class="apk-note">عند التثبيت اسمح بتثبيت التطبيقات من هذا المصدر.</div>
     <div class="meta">
       <span class="pill">مجانية</span>
       <span class="pill">ويندوز</span>
+      <span class="pill">أندرويد</span>
       <span class="pill">عربي و English</span>
       <span class="pill">حوالي 25 ميجابايت</span>
       <span class="pill">سباق جماعي وأصدقاء</span>
@@ -241,10 +250,15 @@
       <div><b>كارت الشاشة</b>أي كارت يدعم OpenGL 2.1 (الأجهزة القديمة: الوضع الآمن)</div>
       <div><b>المساحة</b>حوالي 65 ميجابايت بعد فك الضغط</div>
     </div>
-    <a class="dl" href="https://github.com/eng4d4m/Adam/releases/download/turbo-rally-v1.5/TurboRally_v1.5.zip">
+    <a class="dl" href="https://github.com/eng4d4m/Adam/releases/download/turbo-rally-v1.6/TurboRally_v1.6.zip">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>
       حمّل سباق التوربو مجانًا
     </a>
+    <a class="dl and" href="https://github.com/eng4d4m/Adam/releases/download/turbo-rally-android-v1.6/TurboRally_v1.6.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+      حمّل للأندرويد (APK)
+    </a>
+    <div class="apk-note">عند التثبيت اسمح بتثبيت التطبيقات من هذا المصدر.</div>
     <div class="meta" style="justify-content:center">
       <button class="pill help-btn" onclick="openModal('help')">؟ طريقة التشغيل</button>
       <button class="pill help-btn" onclick="openModal('tips')">💡 نصائح للفوز</button>
